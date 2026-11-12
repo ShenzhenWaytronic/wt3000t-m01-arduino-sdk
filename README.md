@@ -1,39 +1,34 @@
-# WT3000T-M01_Arduino_SDK
+# 唯创知音 WT3000T-M01 Arduino SDK 开发资料包
 
-#### 介绍
-{**以下是 Gitee 平台说明，您可以替换此简介**
-Gitee 是 OSCHINA 推出的基于 Git 的代码托管平台（同时支持 SVN）。专为开发者提供稳定、高效、安全的云端软件开发协作平台
-无论是个人、团队、或是企业，都能够用 Gitee 实现代码托管、项目管理、协作开发。企业项目请看 [https://gitee.com/enterprises](https://gitee.com/enterprises)}
+## 一、概述
+### 1. 资料包是做什么的
+（在此输入：这套开发资料包是做什么的，支持哪一款芯片或者模块）
+### 2. 核心功能与特点
+（在此输入：模块的核心功能与特点）
+👉 **[点击查看：开发资料包支持系列芯片选型指南](docs/README.md)** 帮您快速锁定最优方案。
 
-#### 软件架构
-软件架构说明
+## 二、快速开始
+### 1. 硬件准备与接线
+（在此输入或插入图片/视频链接：图文或短视频说明）
+### 2. 环境搭建 (Arduino IDE)
+（在此输入：如何在 Arduino IDE 中安装 WtSerial 库，用图文或短视频说明）
+### 3. 基本使用示例
+（在此输入代码：文字标说明怎么用，怎么改，可以使模块出声）
+### 4. 进阶配置说明
+（在此输入：怎么改默认波特率、怎么自定义帧格式、怎么配置重发机制等）
 
+## 三、常见问题与解决方案
+### 1. 常见问题排查
+（在此输入：列举几个常见问题，并给出解决方案）
+### 2. 寻求官方协助
+不在上述列表中的疑问，请前往 `[Issues]` 提交问题。为了方便 FAE 工程师快速解答，**请按以下格式提交**：
+- **模块型号**：
+- **主控环境**：
+- **接线照片**：
+- **问题描述/代码截图**：
 
-#### 安装教程
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 使用说明
-
-1.  xxxx
-2.  xxxx
-3.  xxxx
-
-#### 参与贡献
-
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
-
-
-#### 特技
-
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## 四、获取支持与我们联系
+### 1. 官方技术支持
+（在此输入：唯创知音 Arduino 模块 微信二维码+电话）
+### 2. 采购与样品申领
+（在此输入：唯创知音 Arduino 模块 微信二维码+电话）
