@@ -37,4 +37,6 @@
 
 👇 **可微信扫码添加（长按或扫码）**
 
-![输入图片说明](wechat-wt.png.jpg)
+<center>
+    <img src="wechat-wt.png" width="200" alt="微信二维码" />
+</center>
