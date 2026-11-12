@@ -34,5 +34,5 @@
 如需获取一对一技术指导、申请测试样品或商务采购，请通过以下方式联系我们：
 
 *   **微信账号**：`WT18988785945`
-<img src="/wechat-wt.png" width="200" alt="微信二维码" />
+<img src="wechat-wt.png" width="200" alt="微信二维码" />
 
