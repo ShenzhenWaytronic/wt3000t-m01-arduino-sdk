@@ -36,7 +36,4 @@
 *   **微信账号**：`WT18988785945`
 
 👇 **可微信扫码添加（长按或扫码）**
-
-<center>
-    <img src="wechat-wt.png" width="200" alt="微信二维码" />
-</center>
+![输入图片说明](wechat-wt.png.jpg=200x200)
