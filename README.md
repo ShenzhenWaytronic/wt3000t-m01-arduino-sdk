@@ -229,9 +229,7 @@ WT3000T tts(adapter);
 
 | 淘宝店铺 |👉 [点击购买样品](https://item.taobao.com/item.htm?ft=t&id=849488329174&spm=a21dvs.23580594.0.0.4fee2c1b2ngy0I) | 🛒 官方直营 |
 
-<p align="left">
-  <img src="image.png" alt="唯创知音技术支持渠道" width="360">
-</p>
+
 
 
 ---
