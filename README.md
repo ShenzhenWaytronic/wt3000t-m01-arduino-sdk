@@ -233,11 +233,6 @@ WT3000T tts(adapter);
   <img src="image.png" alt="唯创知音技术支持渠道" width="360">
 </p>
 
-**扫码添加技术微信**
-
-<p align="left">
-  <img src="wechat-wt.png.jpg" alt="唯创知音Arduino模块 技术微信二维码" width="220">
-</p>
 
 ---
 
