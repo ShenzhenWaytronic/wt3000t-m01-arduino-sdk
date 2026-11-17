@@ -6,11 +6,11 @@ English | [简体中文](README.md)
 
 ### 1.1 What this SDK is for
 
-This SDK covers the **Waytronic WT3000T-M01 text-to-speech (TTS) module**. It walks you through wiring, library installation, text synthesis and troubleshooting on Arduino IDE.
+This SDK covers the **Waytronic WT3000T-M01 text-to-speech (TTS) module**: wiring, library installation, text synthesis and troubleshooting on Arduino IDE.
 
-The driver is built on Waytronic's open-source **`WTSerial`** Arduino framework, which wraps the WT3000T TTS commands into a simple API. You do not need to handle the raw serial frame (0x7E start byte, 2-byte length, sum check, 0xEF end byte) — just send text.
+It **bundles the standalone WT3000T driver library** at `libraries/WT3000T/`. That library contains only what the WT3000T needs (plus its `WTSerial` communication core) — no drivers for other modules — so it can be imported into Arduino IDE as-is.
 
-> This package contains **documentation and examples only**. Install the `WTSerial` / `WT3000T` library as described in 2.2.
+The driver is built on Waytronic's open-source **`WTSerial`** framework, which wraps the WT3000T TTS commands into a simple API. You do not need to handle the raw serial frame (0x7E start byte, 2-byte length, sum check, 0xEF end byte) — just send text.
 
 ### 1.2 Features
 
@@ -26,6 +26,24 @@ The driver is built on Waytronic's open-source **`WTSerial`** Arduino framework,
 | **Flexible serial** | Hardware serial, software serial, or a custom `SerialInterface` |
 
 👉 **[Selection guide for the supported chip/module series](docs/README.md)**
+
+**Package layout**
+
+```
+wt3000t-m01-arduino-sdk/
+├── README.md / README.en.md      # Chinese / English docs
+├── libraries/WT3000T/            # bundled standalone WT3000T library
+│   ├── library.properties        # Arduino metadata (name=WT3000T, version=1.0.0)
+│   ├── keywords.txt              # IDE syntax highlighting
+│   ├── src/                      # WT3000T driver + WTSerial core
+│   └── examples/                 # Basic / Advanced sketches
+├── docs/
+│   ├── README.md                 # module selection guide
+│   └── WT3000T_Protocol.md       # serial protocol (frames, commands, samples)
+├── image.png                     # official support channels
+├── wechat-wt.png.jpg             # technical WeChat QR
+└── .gitee/ISSUE_TEMPLATE.md      # issue template
+```
 
 ---
 
@@ -61,11 +79,12 @@ Change pins by editing the two macros:
 ### 2.2 Environment setup (Arduino IDE)
 
 1. Install [Arduino IDE](https://www.arduino.cc/en/software) (1.8.x or 2.x) and the board package for your MCU.
-2. **Install the library** (either way):
-   - **Option A (recommended)**: download the library archive from <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial>, then **Sketch → Include Library → Add .ZIP Library…** and pick the `.zip`.
-   - **Option B**: copy the library folder into Arduino's `libraries` directory (e.g. `Documents/Arduino/libraries`).
-3. After installation you should see the `WT3000T` examples under **File → Examples**.
-4. Open the sketches under `examples/` in this package, select board and port, then upload.
+2. **Install the driver library** (pick one):
+   - **Option A (recommended — use the bundled library)**: copy `libraries/WT3000T` into Arduino's `libraries` directory (e.g. `Documents/Arduino/libraries`); or zip that folder and use **Sketch → Include Library → Add .ZIP Library…**.
+   - **Option B**: download the full library archive from <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial> and use "Add .ZIP Library".
+   - **Option C**: search for the library in Arduino's Library Manager (if published); otherwise use A or B.
+3. After installation the `WT3000T` examples should appear under **File → Examples**.
+4. Open a sketch under `libraries/WT3000T/examples/` in this package, select board and port, then upload.
 
 > If the IDE reports "Multiple libraries were found for WTSerial.h", more than one installed library provides `WTSerial.h`. Keep only one.
 
@@ -98,10 +117,10 @@ void loop() {
 }
 ```
 
-Full sketches:
+Full sketches bundled in the library:
 
-- `examples/WT3000T_Basic/WT3000T_Basic.ino` — minimal synthesis
-- `examples/WT3000T_Advanced/WT3000T_Advanced.ino` — voice / speed / pitch / volume / Flash text
+- `libraries/WT3000T/examples/WT3000T_Basic/WT3000T_Basic.ino` — minimal synthesis
+- `libraries/WT3000T/examples/WT3000T_Advanced/WT3000T_Advanced.ino` — voice / speed / pitch / volume / Flash text
 
 ### 2.4 Advanced configuration
 
@@ -164,7 +183,7 @@ WT3000T tts(adapter);
 | **No sound at all** | TX/RX swapped, no common ground, module unpowered, wrong baud | Swap TX/RX once; verify VCC/GND; match `tts.begin()` |
 | **Garbled or broken speech** | Encoding mismatch, baud drift, software serial too fast | Use UTF-8 consistently; try 9600; keep software serial ≤ 38400 |
 | **Only the first phrase plays** | Sending faster than playback | Add `delay(3000)` between calls, or watch the BUSY pin |
-| **`WTSerial.h: No such file`** | Library not installed / wrong folder | Reinstall via "Add .ZIP Library"; check `Documents/Arduino/libraries` |
+| **`WTSerial.h: No such file`** | Library not installed / wrong folder | Reinstall via "Add .ZIP Library"; check `Documents/Arduino/libraries/WT3000T` exists |
 | **`Multiple libraries were found`** | Several libraries provide `WTSerial.h` | Remove all but one |
 
 Not listed here? Open an **Issue**. This repository ships an issue template (`.gitee/ISSUE_TEMPLATE.md`) that asks for module model, MCU environment, wiring photo and description.

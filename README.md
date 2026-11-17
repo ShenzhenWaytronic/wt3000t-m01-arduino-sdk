@@ -4,11 +4,11 @@
 
 ### 1. 资料包是做什么的
 
-本资料包面向 **唯创知音 WT3000T-M01 语音合成（TTS）模块**，提供在 Arduino IDE 下完成「接线 → 装库 → 发文本 → 出声」全流程所需的说明与示例代码。
+本资料包面向 **唯创知音 WT3000T-M01 语音合成（TTS）模块**，提供在 Arduino IDE 下完成「接线 → 装库 → 发文本 → 出声」全流程所需的说明、驱动库与示例代码。
 
-资料包基于唯创知音开源的 **`WTSerial`** Arduino 通信框架，把 WT3000T 的 TTS 指令封装成简单 API，使用者无需关心底层串口帧协议（`0x7E` 起始、2 字节长度、求和校验、`0xEF` 结束），只需发送文本即可合成语音。
+资料包**内置 WT3000T 独立驱动库**（`libraries/WT3000T/`），只包含 WT3000T 模块本身所需的代码（同目录下附带其依赖的 `WTSerial` 通信核心），不掺杂其它型号驱动，可直接导入 Arduino IDE 使用。
 
-> 本资料包只包含**文档与示例**。驱动库请按第二章第 2 节安装 `WTSerial` / `WT3000T` 库。
+驱动基于唯创知音开源的 **`WTSerial`** 框架，把 WT3000T 的 TTS 指令封装成简单 API，无需关心底层串口帧协议（`0x7E` 起始、2 字节长度、求和校验、`0xEF` 结束），发送文本即可合成语音。
 
 ### 2. 核心功能与特点
 
@@ -24,6 +24,24 @@
 | **灵活串口** | 硬件串口 `HardwareSerialAdapter`、软件串口 `SoftwareSerialAdapter`，或自定义 `SerialInterface` |
 
 👉 **[点击查看：开发资料包支持系列芯片选型指南](docs/README.md)** 帮您快速锁定最优方案。
+
+**资料包目录结构**
+
+```
+wt3000t-m01-arduino-sdk/
+├── README.md / README.en.md      # 中英文说明
+├── libraries/WT3000T/            # 内置的 WT3000T 独立驱动库
+│   ├── library.properties        # Arduino 库元信息（name=WT3000T, version=1.0.0）
+│   ├── keywords.txt              # IDE 语法高亮
+│   ├── src/                      # WT3000T 驱动 + WTSerial 通信核心
+│   └── examples/                 # Basic / Advanced 示例
+├── docs/
+│   ├── README.md                 # 模块选型指南
+│   └── WT3000T_Protocol.md       # 串口通信协议（帧格式、指令、报文）
+├── image.png                     # 官方技术支持渠道
+├── wechat-wt.png.jpg             # 技术微信二维码
+└── .gitee/ISSUE_TEMPLATE.md      # Issue 模板
+```
 
 ---
 
@@ -59,11 +77,12 @@
 ### 2. 环境搭建 (Arduino IDE)
 
 1. 安装 [Arduino IDE](https://www.arduino.cc/en/software)（1.8.x 或 2.x 均可），并在 `开发板管理器` 中安装对应主控的板级支持包。
-2. **安装驱动库**（二选一）：
-   - **方式 A（推荐）**：从 Gitee 下载库压缩包 <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial>，Arduino IDE 菜单 → **项目(Sketch) → 加载库(Include Library) → 添加 .ZIP 库(Add .ZIP Library…)**，选择下载的 `.zip`。
-   - **方式 B**：把库文件夹整个拷到 Arduino 的 `libraries` 目录（Windows 为 `文档\Arduino\libraries\`）。
+2. **安装驱动库**（三选一）：
+   - **方式 A（推荐，用本资料包自带的库）**：把 `libraries/WT3000T` 整个文件夹拷到 Arduino 的 `libraries` 目录（Windows 为 `文档\Arduino\libraries\`）；或把该文件夹压缩成 `.zip`，再用 **项目(Sketch) → 加载库(Include Library) → 添加 .ZIP 库(Add .ZIP Library…)** 导入。
+   - **方式 B**：从 Gitee 下载完整库压缩包 <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial>，用「添加 .ZIP 库」导入。
+   - **方式 C**：直接在 Arduino IDE 的库管理器中搜索安装《如已发布》。若无，请走方式 A 或 B。
 3. 装好后可在 **文件 → 示例** 中找到 `WT3000T` 相关示例，说明安装成功。
-4. 打开本资料包 `examples/` 下的示例，选择开发板与端口，点击上传。
+4. 打开本资料包 `libraries/WT3000T/examples/` 下的示例，选择开发板与端口，点击上传。
 
 > 若 IDE 提示「Multiple libraries were found for WTSerial.h」，说明你同时装了多个包含 `WTSerial.h` 的库，保留一个即可。
 
@@ -105,10 +124,10 @@ void loop() {
 - 换声音/语速/音调 → 在文本前拼接标签，见下面「进阶配置」
 - 换内容 → 改 `WT3000T_TTS_Trans("...")` 里的字符串
 
-完整示例见本资料包：
+完整示例见库内：
 
-- `examples/WT3000T_Basic/WT3000T_Basic.ino` —— 最简合成
-- `examples/WT3000T_Advanced/WT3000T_Advanced.ino` —— 发音人 / 语速 / 音调 / 音量 / Flash 文本
+- `libraries/WT3000T/examples/WT3000T_Basic/WT3000T_Basic.ino` —— 最简合成
+- `libraries/WT3000T/examples/WT3000T_Advanced/WT3000T_Advanced.ino` —— 发音人 / 语速 / 音调 / 音量 / Flash 文本
 
 ### 4. 进阶配置说明
 
@@ -180,7 +199,7 @@ WT3000T tts(adapter);
 | **完全没有声音** | 接线 TX/RX 接反；未共地；模块未上电；波特率不匹配 | 交换 TX/RX 试一次；万用表确认 VCC/GND；核对 `tts.begin()` 波特率 |
 | **播报乱码 / 断续** | 文本编码与 `SetCoder` 不一致；波特率偏差；软件串口速率过高 | 统一使用 UTF-8；降低波特率到 9600 验证；软件串口建议 ≤ 38400 |
 | **只播报第一句就没反应** | 发送过快，上一句未播完就继续发 | 两句之间加 `delay(3000)` 以上；或用模块 BUSY 脚判断 |
-| **编译报错 `WTSerial.h: No such file`** | 库未安装或装错目录 | 用「添加 .ZIP 库」重装；确认 `文档\Arduino\libraries` 下存在库文件夹 |
+| **编译报错 `WTSerial.h: No such file`** | 库未安装或装错目录 | 用「添加 .ZIP 库」重装；确认 `文档\Arduino\libraries` 下存在 `WT3000T` 文件夹 |
 | **`Multiple libraries were found`** | 同时装了多个含 `WTSerial.h` 的库 | 只保留一个库（删除多余的那个） |
 | **音量宏无效** | 音量范围是 0~30，超出被忽略 | 改为 `WT3000T_TTS_SetVolume(0~30)` |
 | **UNO 上与 `Serial` 冲突** | 软件串口与调试串口引脚/时序冲突 | 换用其它引脚；或调试信息分时打印 |
@@ -226,4 +245,4 @@ WT3000T tts(adapter);
 
 | 版本 | 日期 | 说明 |
 | :--- | :--- | :--- |
-| 1.0.0 | 2026-11 | 首次发布：补齐概述、快速开始、示例、常见问题与支持渠道 |
+| 1.0.0 | 2026-11 | 首次发布：内置 WT3000T 独立驱动库，补齐文档、选型指南、协议文档与两个可编译示例 |
