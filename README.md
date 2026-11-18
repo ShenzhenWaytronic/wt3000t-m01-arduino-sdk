@@ -39,7 +39,7 @@ wt3000t-m01-arduino-sdk/
 │   ├── README.md                 # 模块选型指南
 │   └── WT3000T_Protocol.md       # 串口通信协议（帧格式、指令、报文）
 ├── image.png                     # 官方技术支持渠道
-├── wechat-wt.png.jpg             # 技术微信二维码
+├── wechat-wt.png.jpg             # 技术微信
 └── .gitee/ISSUE_TEMPLATE.md      # Issue 模板
 ```
 
