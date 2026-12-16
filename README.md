@@ -23,7 +23,7 @@
 | **节省 RAM** | 支持 `F()` 宏把文本放入 Flash，适合 AVR 等小内存主控 |
 | **灵活串口** | 硬件串口 `HardwareSerialAdapter`、软件串口 `SoftwareSerialAdapter`，或自定义 `SerialInterface` |
 
-👉 **[点击查看：开发资料包支持系列芯片选型指南](docs/README.md)** 帮您快速锁定最优方案。
+👉 点击查看：TTS语音合成系列（WT3000T）选型指南(docs/README.md)，帮您快速锁定最优方案。
 
 **资料包目录结构**
 
@@ -36,7 +36,7 @@ wt3000t-m01-arduino-sdk/
 │   ├── src/                      # WT3000T 驱动 + WTSerial 通信核心
 │   └── examples/                 # Basic / Advanced 示例
 ├── docs/
-│   ├── README.md                 # 模块选型指南
+│   │   └── README.md                 # TTS语音合成系列（WT3000T）选型指南
 │   └── WT3000T_Protocol.md       # 串口通信协议（帧格式、指令、报文）
 ├── image.png                     # 官方技术支持渠道
 ├── wechat-wt.png.jpg             # 技术微信
