@@ -1,7 +1,7 @@
 /**
  * @file WT3000T.h
  * @author Zhou Gang
- * @brief WT3000T TTS 支持
+ * @brief WT3000T TTS support
  * @version 0.1
  * @date 2025-12-03
  * @copyright Copyright (c) 2025 Waytronic
@@ -10,7 +10,7 @@
 #define _WT3000T_h
 
 #ifdef ARDUINO
-#include <Arduino.h> // 在Arduino环境下需要String类和Flash字符串支持
+#include <Arduino.h> // Required in Arduino environment for the String class and Flash string support
 #endif
 
 #include "WTSerial.h"
@@ -22,12 +22,12 @@ typedef enum
     WT3000T_TTS_ASCCI = 1,
 } WT3000T_CODER;
 
-#define _STREAMER_AIJIA_     String("[m3]")  // 艾佳（女声）
-#define _STREAMER_AICHEN_    String("[m51]") // 艾诚（男声）
-#define _STREAMER_AIDA_      String("[m52]") // 艾达（男声）
-#define _STREAMER_AIQI_      String("[m53]") // 艾琪（女声）
-#define _STREAMER_TANGLAOYA_ String("[m54]") // 唐老鸭（效果器）
-#define _STREAMER_AITONG_    String("[m55]") // 艾彤（女童声）
+#define _STREAMER_AIJIA_     String("[m3]")  // Aijia (Female)
+#define _STREAMER_AICHEN_    String("[m51]") // Aicheng (Male)
+#define _STREAMER_AIDA_      String("[m52]") // Aida (Male)
+#define _STREAMER_AIQI_      String("[m53]") // Aiqi (Female)
+#define _STREAMER_TANGLAOYA_ String("[m54]") // Tanglaoya (Sound Effect)
+#define _STREAMER_AITONG_    String("[m55]") // Aitong (Female Child)
 
 #define _SPEED_0_  String("[s0]")
 #define _SPEED_1_  String("[s1]")
@@ -54,15 +54,15 @@ typedef enum
 #define _TONE_10_ String("[t10]")
 
 /**
- * @brief WT3000T 语音合成模块类
- * 重构版本：只支持通过 SerialInterface 接口使用，不再直接支持引脚参数
+ * @brief WT3000T Voice Synthesis Module class
+ * Refactored version: supports only the SerialInterface interface; direct pin parameters are no longer supported.
  */
 class WT3000T : public WTSerial
 {
   public:
     /**
-     * @brief 构造函数 - 使用自定义 SerialInterface
-     * @param serial SerialInterface 实例
+     * @brief Constructor - uses a custom SerialInterface
+     * @param serial SerialInterface instance
      */
     explicit WT3000T(SerialInterface& serial) : WTSerial(serial), coder_(WT3000T_TTS_UTF8)
     {
@@ -70,31 +70,31 @@ class WT3000T : public WTSerial
     }
 
     /**
-     * @brief 发送TTS文本进行语音合成（RAM 字符串版本）
-     * @param ttsData 要合成的文本数据, 最长不超过2000字节，即中文字符1000字
+     * @brief Send TTS text for speech synthesis (RAM string version)
+     * @param ttsData Text data to synthesize, max 2000 bytes (approx. 1000 Chinese characters)
      */
     void WT3000T_TTS_Trans(String ttsData);
 
     /**
-     * @brief 发送TTS文本进行语音合成（Flash 字符串版本）
-     * @param ttsDataFlash Flash 中的文本数据，节省 RAM
+     * @brief Send TTS text for speech synthesis (Flash string version)
+     * @param ttsDataFlash Text data in Flash to save RAM
      */
     void WT3000T_TTS_Trans(const __FlashStringHelper* ttsDataFlash);
 
     /**
-     * @brief 设置编码格式
-     * @param coder 编码格式 WT3000T_CODER
+     * @brief Set encoding format
+     * @param coder Encoding format (WT3000T_CODER)
      */
     void WT3000T_TTS_SetCoder(WT3000T_CODER coder);
 
     /**
-     * @brief 设置音量
-     * @param vol 音量值，范围0-30
+     * @brief Set volume
+     * @param vol Volume value, range 0-30
      */
     void WT3000T_TTS_SetVolume(uint8_t vol);
 
   private:
-    WT3000T_CODER coder_; // 编码格式
+    WT3000T_CODER coder_; // Encoding format
     void WT3000T_Send(uint8_t* data, uint16_t len);
     void WT3000T_SendTtsData(const char* data, size_t dataLen, bool isFlash);
 };
