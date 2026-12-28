@@ -1,13 +1,12 @@
 /**
  * @file WT3000T_Advanced.ino
- * @brief WT3000T-M01 进阶示例：发音人 / 语速 / 音调 / 音量 / Flash 文本
- *        Advanced demo: voice, speed, pitch, volume and Flash strings
+ * @brief WT3000T-M01 advanced demo: voice, speech rate, pitch, volume, and Flash strings
  *
- * 接线 / Wiring:
- *   模块 VCC -> 5V
- *   模块 GND -> GND
- *   模块 TXD -> D3 (主控 RX)
- *   模块 RXD -> D4 (主控 TX)
+ * Wiring:
+ *   Module VCC -> 5V
+ *   Module GND -> GND
+ *   Module TXD -> D3 (MCU RX)
+ *   Module RXD -> D4 (MCU TX)
  */
 #include <Arduino.h>
 #include <WTSerial.h>
@@ -15,22 +14,22 @@
 
 #define SOFT_SERIAL_RX 3
 #define SOFT_SERIAL_TX 4
-#define MODULE_BAUD    115200   // 若模块为 9600，改成 9600
+#define MODULE_BAUD    115200   // Change to 9600 if the module baud rate is 9600
 
 SoftwareSerialAdapter adapter(SOFT_SERIAL_RX, SOFT_SERIAL_TX);
 WT3000T tts(adapter);
 
-// 依次轮换 6 种发音人 / rotate through the six voices
+// Rotate through the 6 voices
 const uint8_t VOICE_COUNT = 6;
 
 String voiceTag(uint8_t idx) {
     switch (idx % VOICE_COUNT) {
-        case 0:  return _STREAMER_AIJIA_;      // [m3]  艾佳 / 女声
-        case 1:  return _STREAMER_AICHEN_;     // [m51] 艾诚 / 男声
-        case 2:  return _STREAMER_AIDA_;       // [m52] 艾达 / 男声
-        case 3:  return _STREAMER_AIQI_;       // [m53] 艾琪 / 女声
-        case 4:  return _STREAMER_TANGLAOYA_;  // [m54] 唐老鸭 / 效果器
-        default: return _STREAMER_AITONG_;     // [m55] 艾彤 / 女童声
+        case 0:  return _STREAMER_AIJIA_;      // [m3]  Aijia / Female
+        case 1:  return _STREAMER_AICHEN_;     // [m51] Aicheng / Male
+        case 2:  return _STREAMER_AIDA_;       // [m52] Aida / Male
+        case 3:  return _STREAMER_AIQI_;       // [m53] Aiqi / Female
+        case 4:  return _STREAMER_TANGLAOYA_;  // [m54] Tanglaoya / Sound Effect
+        default: return _STREAMER_AITONG_;     // [m55] Aitong / Female Child
     }
 }
 
@@ -42,35 +41,35 @@ const char* voiceName(uint8_t idx) {
 }
 
 void speakAll() {
-    // 1) 设置音量（0~30） / volume 0-30
+    // 1) Set volume (0-30)
     tts.WT3000T_TTS_SetVolume(25);
     delay(100);
 
-    // 2) 逐个发音人播报，语速 s5、音调 t5 / one phrase per voice, speed s5, pitch t5
+    // 2) Speak with each voice in turn, speech rate s5, pitch t5
     for (uint8_t i = 0; i < VOICE_COUNT; i++) {
         Serial.print("Speaking as: ");
         Serial.println(voiceName(i));
 
         tts.WT3000T_TTS_Trans(voiceTag(i) + _SPEED_5_ + _TONE_5_
-                              + String("你好，我是发音人") + String(voiceName(i)));
+                              + String("Hello, I am speaker ") + String(voiceName(i)));
 
-        delay(4000);   // 等这一句播完 / wait for this phrase
+        delay(4000);   // Wait for this phrase to finish
     }
 
-    // 3) 语速变化示例：s2 慢速 → s8 快速 / speed demo
-    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _SPEED_2_ + String("这是较慢的语速"));
+    // 3) Speech rate demo: s2 slow -> s8 fast
+    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _SPEED_2_ + String("This is a slower speech rate"));
     delay(4000);
-    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _SPEED_8_ + String("这是较快的语速"));
-    delay(4000);
-
-    // 4) 音调变化示例 / pitch demo
-    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _TONE_2_ + String("音调较低"));
-    delay(4000);
-    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _TONE_8_ + String("音调较高"));
+    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _SPEED_8_ + String("This is a faster speech rate"));
     delay(4000);
 
-    // 5) Flash 文本：适合 AVR 等 RAM 紧张的主控 / keep long text in Flash
-    tts.WT3000T_TTS_Trans(F("这一段文字存放在 Flash 中，可以显著降低内存占用"));
+    // 4) Pitch demo
+    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _TONE_2_ + String("Lower pitch"));
+    delay(4000);
+    tts.WT3000T_TTS_Trans(_STREAMER_AIDA_ + _TONE_8_ + String("Higher pitch"));
+    delay(4000);
+
+    // 5) Flash string: suitable for RAM-constrained MCUs such as AVR
+    tts.WT3000T_TTS_Trans(F("This text is stored in Flash, which significantly reduces RAM usage"));
     delay(4000);
 }
 
@@ -81,7 +80,7 @@ void setup() {
     tts.begin(MODULE_BAUD);
     tts.WT3000T_TTS_SetCoder(WT3000T_TTS_UTF8);
 
-    // 如需自定义帧格式（WT3000T 默认已是 2 字节长度 + 求和校验，一般无需修改）
+    // To customize the frame format (WT3000T defaults to 2-byte length + checksum verification, usually no change needed)
     // tts.setFrameFormat(WT_SERIAL_LEN_2BYTE, WT_SERIAL_VERIFY_SUM);
 
     delay(500);
