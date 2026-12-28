@@ -1,128 +1,128 @@
-# WT3000T 语音合成模块通信协议
+# WT3000T Voice Synthesis Module Communication Protocol
 
-## 1. 帧格式
+## 1. Frame Format
 
-WT3000T 使用 WTSerial 帧格式进行通信：
+The WT3000T communicates using the WTSerial frame format:
 
 ```
 +------------------+------------------+------------------+-----------+------------------+
-|    起始字节      |      长度        |      数据区       |   校验和   |     结束字节     |
-|      0x7E       |   2字节(高位在前)  |     N 字节       |   1字节    |      0xEF       |
+|   Start Byte     |      Length      |    Data Field    | Checksum  |     End Byte     |
+|      0x7E        | 2 bytes (MSB first)|    N bytes     |  1 byte   |      0xEF        |
 +------------------+------------------+------------------+-----------+------------------+
 ```
 
-**说明**：
-- 长度 = 数据区字节数
-- 校验和 = 数据区所有字节的求和（只取低8位）
+**Notes**:
+- Length = Number of bytes in the data field
+- Checksum = Sum of all bytes in the data field (lower 8 bits only)
 
 ---
 
-## 2. 模块包头
+## 2. Module Packet Header
 
-每个数据帧都包含3字节的模块包头：
+Each data frame contains a 3-byte module packet header:
 
-| 字节 | 值   | 说明           |
-|------|------|----------------|
-| 1    | 0x01 | 流水号         |
-| 2    | 0x00 | 应答标志       |
-| 3    | 0x03 | 数据帧来源     |
+| Byte | Value | Description |
+|------|------|-------------|
+| 1    | 0x01 | Sequence Number |
+| 2    | 0x00 | Acknowledgment Flag |
+| 3    | 0x03 | Data Frame Source |
 
 ---
 
-## 3. TTS 文本发送
+## 3. TTS Text Transmission
 
-### 3.1 数据包格式
+### 3.1 Packet Format
 
 ```
 +------------------+------------------+------------------+
-|    包头          |     长度         |      数据        |
-|      0x03       |      0xE8       |    N 字节        |
+|  Packet Header   |      Length      |       Data       |
+|      0x03        |      0xE8        |     N bytes      |
 +------------------+------------------+------------------+
 ```
 
-**说明**：
-- 包头 0x03 0xE8 表示 TTS 数据包
-- 长度字节表示后续数据的字节数
-- 每包最多 255 字节数据
-- 文本过长时分多包发送
+**Notes**:
+- Packet header 0x03 0xE8 indicates a TTS packet
+- The length byte indicates the number of subsequent data bytes
+- Up to 255 bytes of data per packet
+- Long text is split into multiple packets for transmission
 
-### 3.2 TTS 发送示例
+### 3.2 TTS Transmission Example
 
-发送文本 "你好"：
+Sending text "你好" (UTF-8):
 
 ```
 7E 00 09 01 00 03 03 E8 06 E5 A5 BD E5 BD 93 EF
 |   |   |   |   |   |   |   |   |   |
-|   |   |   |   |   |   |   |   |   +-- 结束字节
+|   |   |   |   |   |   |   |   |   +-- End Byte
 |   |   |   |   |   |   |   |   +------ "你" (UTF-8)
 |   |   |   |   |   |   |   +---------- "好" (UTF-8)
-|   |   |   |   |   |   +------------ 包头 0x03 0xE8
-|   |   |   |   |   +---------------- 模块包头
-|   |   |   |   +-------------------- 校验和
-|   |   |   +------------------------ 长度 = 9
-|   |   +---------------------------- 起始字节
-+------------------------------------ 起始字节
+|   |   |   |   |   |   +------------ Packet Header 0x03 0xE8
+|   |   |   |   |   +---------------- Module Packet Header
+|   |   |   |   +-------------------- Checksum
+|   |   |   +------------------------ Length = 9
+|   |   +---------------------------- Start Byte
++------------------------------------ Start Byte
 ```
 
-### 3.3 常用控制标签
+### 3.3 Common Control Tags
 
-在文本中嵌入控制标签可调节发音效果：
+Control tags can be embedded in the text to adjust pronunciation effects:
 
-| 标签格式 | 功能 | 示例 |
-|----------|------|------|
-| `[m3]` | 艾佳（女声） | `[m3]你好` |
-| `[m51]` | 艾诚（男声） | `[m51]你好` |
-| `[m52]` | 艾达（男声） | `[m52]你好` |
-| `[m53]` | 艾琪（女声） | `[m53]你好` |
-| `[m54]` | 唐老鸭（效果器） | `[m54]你好` |
-| `[m55]` | 艾彤（女童声） | `[m55]你好` |
-| `[s0]`~`[s10]` | 语速调节 | `[s5]正常语速` |
-| `[t0]`~`[t10]` | 音调调节 | `[t5]正常音调` |
+| Tag Format | Function | Example |
+|------------|----------|---------|
+| `[m3]` | Aijia (Female) | `[m3]Hello` |
+| `[m51]` | Aicheng (Male) | `[m51]Hello` |
+| `[m52]` | Aida (Male) | `[m52]Hello` |
+| `[m53]` | Aiqi (Female) | `[m53]Hello` |
+| `[m54]` | Tanglaoya (Sound Effect) | `[m54]Hello` |
+| `[m55]` | Aitong (Female Child) | `[m55]Hello` |
+| `[s0]`~`[s10]` | Speech Rate Adjustment | `[s5]Normal speech rate` |
+| `[t0]`~`[t10]` | Tone Adjustment | `[t5]Normal tone` |
 
 ---
 
-## 4. 设置命令
+## 4. Configuration Commands
 
-### 4.1 设置编码格式
+### 4.1 Set Encoding Format
 
-| 命令 | 字节 | 说明 |
-|------|------|------|
-| 功能码 | 0x03 0xEF | 设置编码格式 |
-| 数据长度 | 0x01 | 1字节数据 |
-| 编码类型 | 0x01/0x02/0x06 | ASCII/GBK/UTF-8 |
+| Command | Byte | Description |
+|---------|------|-------------|
+| Function Code | 0x03 0xEF | Set encoding format |
+| Data Length | 0x01 | 1 byte of data |
+| Encoding Type | 0x01/0x02/0x06 | ASCII/GBK/UTF-8 |
 
-**发送格式**：
+**Transmission format**:
 ```
 7E 00 07 01 00 03 03 EF 01 06 XX EF
                     |   |   |   |
-                    |   |   |   +----- 编码类型
-                    |   |   +--------- 数据长度
-                    |   +------------- 功能码
-                    +----------------- 模块包头
+                    |   |   |   +----- Encoding type
+                    |   |   +--------- Data length
+                    |   +------------- Function code
+                    +----------------- Module packet header
 ```
 
-### 4.2 设置音量
+### 4.2 Set Volume
 
-| 命令 | 字节 | 说明 |
-|------|------|------|
-| 功能码 | 0x00 0xCC | 设置音量 |
-| 数据长度 | 0x01 | 1字节数据 |
-| 音量值 | 0x00~0x1E | 范围0-30 |
+| Command | Byte | Description |
+|---------|------|-------------|
+| Function Code | 0x00 0xCC | Set volume |
+| Data Length | 0x01 | 1 byte of data |
+| Volume Value | 0x00~0x1E | Range 0-30 |
 
-**发送格式**：
+**Transmission format**:
 ```
 7E 00 08 01 00 03 00 CC 01 XX XX EF
                     |   |   |
-                    |   |   +------- 音量值
-                    |   +----------- 数据长度
-                    +--------------- 功能码
+                    |   |   +------- Volume value
+                    |   +----------- Data length
+                    +--------------- Function code
 ```
 
 ---
 
-## 5. 驱动使用示例
+## 5. Driver Usage Example
 
-### 5.1 基本使用
+### 5.1 Basic Usage
 
 ```cpp
 #include <SoftwareSerial.h>
@@ -139,50 +139,50 @@ void setup() {
     Serial.begin(115200);
     tts.begin(115200);
 
-    // 设置编码格式（默认UTF-8）
+    // Set encoding format (default: UTF-8)
     tts.WT3000T_TTS_SetCoder(WT3000T_TTS_UTF8);
 
-    // 设置音量（0-30）
+    // Set volume (0-30)
     tts.WT3000T_TTS_SetVolume(20);
 }
 
 void loop() {
-    // 发送TTS文本（RAM字符串）
-    tts.WT3000T_TTS_Trans("你好世界");
+    // Send TTS text (RAM string)
+    tts.WT3000T_TTS_Trans("Hello world");
 
-    // 使用控制标签
-    tts.WT3000T_TTS_Trans("[m51]我是男生[m3]我是女生");
+    // Use control tags
+    tts.WT3000T_TTS_Trans("[m51]I am male[m3]I am female");
 
     delay(3000);
 }
 ```
 
-### 5.2 使用 Flash 字符串节省 RAM
+### 5.2 Use Flash Strings to Save RAM
 
 ```cpp
-// 使用 F() 宏将字符串存储在 Flash 中
-tts.WT3000T_TTS_Trans(F("你好世界"));
+// Use the F() macro to store strings in Flash
+tts.WT3000T_TTS_Trans(F("Hello world"));
 
-// 结合使用
-tts.WT3000T_TTS_Trans(F("[m51]当前温度是"));
-tts.WT3000T_TTS_Trans(String(25));  // 变量值需要用RAM
-tts.WT3000T_TTS_Trans(F("度"));
+// Combined usage
+tts.WT3000T_TTS_Trans(F("[m51]Current temperature is "));
+tts.WT3000T_TTS_Trans(String(25));  // Variable values require RAM
+tts.WT3000T_TTS_Trans(F(" degrees"));
 ```
 
 ---
 
-## 6. 常见问题
+## 6. FAQ
 
-### 6.1 乱码问题
-- 检查编码格式设置是否与文本编码一致
-- UTF-8 编码：推荐使用
-- GBK 编码：适用于中文Windows环境
+### 6.1 Garbled Text
+- Check whether the encoding format setting matches the text encoding
+- UTF-8 encoding: Recommended
+- GBK encoding: Suitable for Chinese Windows environments
 
-### 6.2 无声音输出
-- 检查接线是否正确
-- 确认音量设置不为0
-- 检查模块是否上电
+### 6.2 No Audio Output
+- Check whether the wiring is correct
+- Confirm the volume setting is not 0
+- Check whether the module is powered on
 
-### 6.3 发送间隔
-- 建议每次发送后间隔 100ms 以上
-- 驱动内部已包含 20ms 延迟
+### 6.3 Transmission Interval
+- A transmission interval of 100ms or more is recommended after each transmission
+- The driver includes an internal 20ms delay
