@@ -1,21 +1,18 @@
-#  TTS语音合成系列— WT3000T 选型指南
+# TTS Voice Synthesis Series — WT3000T Selection Guide
 
-本页帮助你在 TTS语音合成系列中快速选出合适的型号。所有型号均可用同一套 `WTSerial` 通信框架驱动，接口风格一致。
+This page helps you quickly select the appropriate model from the TTS Voice Synthesis Series. All models can be driven by the same `WTSerial` communication framework, with a consistent interface style.
 
-
-
-| 芯片型号 | 通信方式 | 默认输出方式 | 相关工具 | 功能简介 |
+| Chip Model | Communication Method | Default Output Method | Related Tool | Function Overview |
 | :--- | :--- | :--- | :--- | :--- |
-| WT3000T8-32N | UART | DAC | WT3000T-M01 V1.02 | **中文及英文字母**合成播放，内置4首固定音，合成播放支持更换发音人，提供6种音色（男声2种，女声3种，效果器1种），默认编码格式GB2312，支持使用合成标记，**仅支持内置Flash播放，可存放30秒固定语音** |
-| WT3000T3-32N | UART | DAC | WT3000T-M01 V1.03 | **中英文**合成播放，内置4首固定音，合成播放支持更换发音人，提供6种音色（男声2种，女声3种，效果器1种），默认编码格式GB2312，支持使用合成标记，**仅支持内置Flash播放，可存放500秒固定语音** |
-| WT3000T8-32N | SPI | DAC | 暂无 | **中文/英文字母**合成播放，内置4首固定音，合成播放支持更换发音人，提供6种音色（男声2种，女声3种，效果器1种），默认编码格式GB2312，支持使用合成标记，**仅支持内置Flash播放，可存放30秒固定语音** |
-| WT3000T3-42N | UART | DAC | WT3000T-M02 V1.00 | **中英文**合成播放，内置9首固定音，合成播放支持更换发音人，提供6种音色（男声2种，女声3种，效果器1种），默认编码格式GB2312，支持使用合成标记，**支持模拟U盘，盘符大小为142KB** |
+| WT3000T8-32N | UART | DAC | WT3000T-M01 V1.02 | **Chinese and English letters** synthesis playback, built-in 4 fixed sounds, speaker change supported during synthesis playback, provides 6 voices (2 male, 3 female, 1 sound effect), default encoding format GB2312, supports synthesis tags, **built-in Flash playback only, can store 30 seconds of fixed voice** |
+| WT3000T3-32N | UART | DAC | WT3000T-M01 V1.03 | **Chinese and English** synthesis playback, built-in 4 fixed sounds, speaker change supported during synthesis playback, provides 6 voices (2 male, 3 female, 1 sound effect), default encoding format GB2312, supports synthesis tags, **built-in Flash playback only, can store 500 seconds of fixed voice** |
+| WT3000T8-32N | SPI | DAC | None | **Chinese/English letters** synthesis playback, built-in 4 fixed sounds, speaker change supported during synthesis playback, provides 6 voices (2 male, 3 female, 1 sound effect), default encoding format GB2312, supports synthesis tags, **built-in Flash playback only, can store 30 seconds of fixed voice** |
+| WT3000T3-42N | UART | DAC | WT3000T-M02 V1.00 | **Chinese and English** synthesis playback, built-in 9 fixed sounds, speaker change supported during synthesis playback, provides 6 voices (2 male, 3 female, 1 sound effect), default encoding format GB2312, supports synthesis tags, **supports simulated USB disk, drive letter size is 142KB** |
 
-本仓库为 **WT3000T-M01** 专用资料包
-- 驱动库与示例：<https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial>
-- 服务微信：**WT18988785945**（添加请备注芯片型号）
-
+This repository is the dedicated SDK for **WT3000T-M01**.
+- Driver library and examples: <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial>
+- Service WeChat: **WT18988785945** (please note the chip model when adding)
 
 ---
 
-> 返回：[WT3000T-M01 开发资料包主页](../README.md)
+> Back to: [WT3000T-M01 Development SDK Home](../README.md)
