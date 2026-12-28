@@ -1,17 +1,17 @@
 /**
  * @file WT3000T.cpp
  * @author Zhou Gang (835825500@qq.com)
- * @brief 3000T TTS 支持方法
+ * @brief WT3000T TTS support methods
  * @version 0.2
  * @date 2025-12-05
  * @copyright Copyright (c) 2025 Waytronic Technology Co., Ltd.
  */
 
 /******************************************************
- * @brief 3000T TTS 支持接口
- * WT3000T_TTS_Trans 发送TTS文本
- * WT3000T_TTS_SetCoder 设置编码格式
- * WT3000T_TTS_SetVolume 设置音量
+ * @brief WT3000T TTS support interface
+ * WT3000T_TTS_Trans: send TTS text
+ * WT3000T_TTS_SetCoder: set encoding format
+ * WT3000T_TTS_SetVolume: set volume
  ******************************************************/
 #include "WT3000T.h"
 
@@ -19,7 +19,7 @@
 #include <Arduino.h>
 #endif
 
-// 实现 WT3000T 类的成员函数
+// Implement member functions of the WT3000T class
 
 void WT3000T::WT3000T_TTS_Trans(String ttsData)
 {
@@ -39,23 +39,23 @@ void WT3000T::WT3000T_TTS_Trans(const __FlashStringHelper* ttsDataFlash)
 
 void WT3000T::WT3000T_SendTtsData(const char* data, size_t dataLen, bool isFlash)
 {
-    // 计算包数（每包最多 255 字节数据）
+    // Calculate packet count (up to 255 bytes of data per packet)
     uint16_t packetCount = (dataLen + 254) / 255;
 
-    // 计算帧数据区总长度
-    // 数据区 = 3(模块包头) + (3(每包开销: 0x03 0xE8 长度) + 数据) * 包数
-    //       = dataLen + 3 * packetCount + 3
+    // Calculate total frame data field length
+    // Data field = 3 (module packet header) + (3 (per-packet overhead: 0x03 0xE8 length) + data) * packet count
+    //            = dataLen + 3 * packetCount + 3
     uint16_t frameDataLen = dataLen + 3 * packetCount + 3;
 
-    // 使用流式发送器
+    // Use streaming sender
     WTSerial::WTSerialStreamer* streamer = stream(frameDataLen);
     if (streamer == nullptr) { return; }
 
-    // 发送模块包头 0x01, 0x00, 0x03
+    // Send module packet header 0x01, 0x00, 0x03
     uint8_t moduleHeader[] = {0x01, 0x00, 0x03};
     streamer->write(moduleHeader, sizeof(moduleHeader));
 
-    // 分包发送 TTS 数据
+    // Send TTS data in packets
     const char* flashPtr = data;
     const char* ramPtr = data;
     size_t remaining = dataLen;
@@ -64,11 +64,11 @@ void WT3000T::WT3000T_SendTtsData(const char* data, size_t dataLen, bool isFlash
     {
         uint8_t chunkSize = (remaining > 255) ? 255 : remaining;
 
-        // 发送 TTS 包头：0x03 0xE8 数据长度
+        // Send TTS packet header: 0x03 0xE8 data length
         uint8_t ttsHeader[] = {0x03, 0xE8, chunkSize};
         streamer->write(ttsHeader, sizeof(ttsHeader));
 
-        // 发送数据
+        // Send data
         if (isFlash)
         {
             streamer->write_P(flashPtr, chunkSize);
@@ -83,7 +83,7 @@ void WT3000T::WT3000T_SendTtsData(const char* data, size_t dataLen, bool isFlash
         remaining -= chunkSize;
     }
 
-    // 自动计算校验和、发送校验和和结束字节
+    // Automatically calculate checksum, send checksum and end byte
     streamer->end();
     delete streamer;
 
@@ -108,10 +108,10 @@ void WT3000T::WT3000T_TTS_SetVolume(uint8_t vol)
 
 void WT3000T::WT3000T_Send(uint8_t* data, uint16_t len)
 {
-    const uint8_t PACKET_HEADER[]   = {0x01, 0x00, 0x03}; // 流水号 + 应答标志 + 数据帧来源
+    const uint8_t PACKET_HEADER[]   = {0x01, 0x00, 0x03}; // Sequence number + acknowledgment flag + data frame source
     const size_t PACKET_HEADER_SIZE = sizeof(PACKET_HEADER);
 
-    // 使用流式发送器
+    // Use streaming sender
     WTSerial::WTSerialStreamer* streamer = stream(len + PACKET_HEADER_SIZE);
     if (streamer == nullptr) { return; }
 
