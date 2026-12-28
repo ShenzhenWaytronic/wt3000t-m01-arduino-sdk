@@ -1,32 +1,32 @@
 /**
  * @file WTSerial.h
  * @author Zhou Gang (835825500@qq.com)
- * @brief WT 串口通信库 - 硬件抽象与可靠通信框架
+ * @brief WT Serial Communication Library - Hardware Abstraction and Reliable Communication Framework
  * @version 0.2
  * @date 2025-12-05
  * @copyright Copyright (c) 2025 Waytronic Technology Co., Ltd.
  *
- * 设计理念：
- * 1. 硬件抽象：通过SerialInterface接口支持任意通信方式
- * 2. 多种通信模式：只发不收、阻塞确认、带重发机制
- * 3. 清晰的API设计：易于理解和使用
- * 4. 完善的错误处理：提供明确的返回值和错误信息
+ * Design Philosophy:
+ * 1. Hardware Abstraction: Support any communication method through the SerialInterface interface
+ * 2. Multiple Communication Modes: Send-only, blocking acknowledgment, and retransmission mechanism
+ * 3. Clear API Design: Easy to understand and use
+ * 4. Comprehensive Error Handling: Provide explicit return values and error messages
  */
 #ifndef WTSerial_h
 #define WTSerial_h
 
-#include <stddef.h> // 包含size_t的定义
+#include <stddef.h> // Include the definition of size_t
 #include <stdint.h>
 
 // ****************************************
-// 类型定义 - 提高通用性
+// Type definitions - improve portability
 // ****************************************
 #ifdef __cplusplus
 extern "C"
 {
 #endif
 
-// 非 Arduino 环境下定义类型
+// Define types for non-Arduino environments
 #ifndef ARDUINO
     typedef unsigned char uint8_t;
     typedef unsigned long uint32_t;
@@ -38,55 +38,55 @@ extern "C"
 #endif
 
 // ****************************************
-// 公共枚举与常量定义
+// Public enum and constant definitions
 // ****************************************
 
 /**
- * @brief 帧长度字段的字节数
+ * @brief Number of bytes for the frame length field
  */
 typedef enum
 {
-    WT_SERIAL_LEN_1BYTE = 1, // 1字节长度 (0-255)
-    WT_SERIAL_LEN_2BYTE = 2  // 2字节长度 (0-65535)
+    WT_SERIAL_LEN_1BYTE = 1, // 1-byte length (0-255)
+    WT_SERIAL_LEN_2BYTE = 2  // 2-byte length (0-65535)
 } WTSerialLenByteLen;
 
 /**
- * @brief 校验方式
+ * @brief Verification method
  */
 typedef enum
 {
-    WT_SERIAL_VERIFY_SUM = 0, // 简单求和校验
-    WT_SERIAL_VERIFY_CRC32    // CRC32校验
+    WT_SERIAL_VERIFY_SUM = 0, // Simple sum checksum
+    WT_SERIAL_VERIFY_CRC32    // CRC32 checksum
 } WTSerialVerify;
 
 /**
- * @brief 通信标志字节
+ * @brief Communication flag bytes
  */
 typedef enum
 {
-    WT_SERIAL_START_BYTE = 0x7E, // 帧起始标志
-    WT_SERIAL_END_BYTE = 0xEF    // 帧结束标志
+    WT_SERIAL_START_BYTE = 0x7E, // Frame start flag
+    WT_SERIAL_END_BYTE = 0xEF    // Frame end flag
 } WTSerialFlagByte;
 
 /**
- * @brief 接收状态机状态
+ * @brief Receive state machine states
  */
 typedef enum
 {
-    WT_SERIAL_STATE_WAIT_START = 0, // 等待起始字节
-    WT_SERIAL_STATE_READ_LEN,       // 读取长度字段
-    WT_SERIAL_STATE_READ_DATA,      // 读取数据字段
-    WT_SERIAL_STATE_VERIFY,         // 校验数据
-    WT_SERIAL_STATE_COMPLETE        // 帧接收完成
+    WT_SERIAL_STATE_WAIT_START = 0, // Wait for start byte
+    WT_SERIAL_STATE_READ_LEN,       // Read length field
+    WT_SERIAL_STATE_READ_DATA,      // Read data field
+    WT_SERIAL_STATE_VERIFY,         // Verify data
+    WT_SERIAL_STATE_COMPLETE        // Frame reception complete
 } WTSerialState;
 
 // ****************************************
-// 硬件抽象接口 - 支持任意通信方式
+// Hardware abstraction interface - supports any communication method
 // ****************************************
 
 /**
- * @brief 串行通信接口
- * 用户可以通过实现此接口支持任意通信方式（硬件串口、软件串口、其他总线等）
+ * @brief Serial communication interface
+ * Users can implement this interface to support any communication method (hardware serial port, software serial port, other buses, etc.)
  */
 class SerialInterface
 {
@@ -94,70 +94,70 @@ class SerialInterface
     virtual ~SerialInterface() = default;
 
     /**
-     * @brief 初始化通信接口
-     * @param baudRate 波特率
-     * @return true 初始化成功
-     * @return false 初始化失败
+     * @brief Initialize the communication interface
+     * @param baudRate Baud rate
+     * @return true Initialization succeeded
+     * @return false Initialization failed
      */
     virtual bool begin(long baudRate) = 0;
 
     /**
-     * @brief 读取一个字节的数据
-     * @return int 读取到的字节（0-255），-1表示无数据
+     * @brief Read one byte of data
+     * @return int The byte read (0-255), -1 indicates no data
      */
     virtual int read() = 0;
 
     /**
-     * @brief 写入一个字节的数据
-     * @param data 要写入的字节
+     * @brief Write one byte of data
+     * @param data Byte to write
      */
     virtual void write(uint8_t data) = 0;
 
     /**
-     * @brief 写入多个字节的数据
-     * @param data 数据缓冲区指针
-     * @param len 数据长度
+     * @brief Write multiple bytes of data
+     * @param data Data buffer pointer
+     * @param len Data length
      */
     virtual void write(uint8_t* data, size_t len) = 0;
 
     /**
-     * @brief 检查是否有数据可读
-     * @return true 有数据可读
-     * @return false 无数据可读
+     * @brief Check if data is available for reading
+     * @return true Data is available for reading
+     * @return false No data available for reading
      */
     virtual bool available() = 0;
 
     /**
-     * @brief 设置读取超时时间
-     * @param timeout 超时时间（毫秒）
+     * @brief Set read timeout
+     * @param timeout Timeout (milliseconds)
      */
     virtual void setTimeout(unsigned long timeout) = 0;
 
     /**
-     * @brief 获取当前时间戳（用于超时计算）
-     * @return unsigned long 当前时间（毫秒）
+     * @brief Get current timestamp (for timeout calculation)
+     * @return unsigned long Current time (milliseconds)
      */
     virtual unsigned long millis() = 0;
 };
 
 // ****************************************
-// 内置适配器实现 - 方便用户直接使用
+// Built-in adapter implementations - convenient for direct use
 // ****************************************
 
 #ifdef ARDUINO
 
-// 仅在Arduino环境下才包含Arduino头文件
+// Include Arduino header only in Arduino environment
 #include <Arduino.h>
 
 /**
- * @brief Arduino硬件串口适配器
+ * @brief Arduino hardware serial adapter
  */
 class HardwareSerialAdapter : public SerialInterface
 {
   public:
     /**
-     * @brief 构造函数
-     * @param serial Arduino硬件串口实例（如Serial, Serial1等）
+     * @brief Constructor
+     * @param serial Arduino hardware serial instance (e.g., Serial, Serial1, etc.)
      */
     explicit HardwareSerialAdapter(HardwareSerial& serial) : serial_(serial) {}
 
@@ -184,18 +184,18 @@ class HardwareSerialAdapter : public SerialInterface
 };
 
 #if defined(__AVR__) || defined(ESP8266) || defined(ARDUINO_ARCH_ESP32)
-#include <SoftwareSerial.h> // 包含SoftwareSerial头文件
+#include <SoftwareSerial.h> // Include SoftwareSerial header
 
 /**
- * @brief Arduino软件串口适配器
+ * @brief Arduino software serial adapter
  */
 class SoftwareSerialAdapter : public SerialInterface
 {
   public:
     /**
-     * @brief 构造函数
-     * @param rxPin 接收引脚
-     * @param txPin 发送引脚
+     * @brief Constructor
+     * @param rxPin Receive pin
+     * @param txPin Transmit pin
      */
     SoftwareSerialAdapter(uint16_t rxPin, uint16_t txPin) : serial_(rxPin, txPin) {}
 
@@ -225,74 +225,74 @@ class SoftwareSerialAdapter : public SerialInterface
 #endif // ARDUINO
 
 // ****************************************
-// 回调函数类型定义
+// Callback function type definition
 // ****************************************
 
 /**
- * @brief 确认包校验回调函数类型
- * @param receivedData 收到的完整数据包
- * @param dataLen 收到的数据包长度
- * @return true 确认包符合预期
- * @return false 确认包不符合预期
+ * @brief Acknowledgment verification callback function type
+ * @param receivedData Complete received data packet
+ * @param dataLen Length of received data packet
+ * @return true Acknowledgment matches expectation
+ * @return false Acknowledgment does not match expectation
  */
 typedef bool (*AckVerifyCallback)(uint8_t* receivedData, uint16_t dataLen);
 
 // ****************************************
-// 核心通信类 - 实现可靠通信功能
+// Core communication class - implements reliable communication functions
 // ****************************************
 
 /**
- * @brief WT串口通信核心类
- * 提供三种通信模式：只发不收、阻塞等待确认、带重发机制
+ * @brief WT serial communication core class
+ * Provides three communication modes: send-only, blocking wait for acknowledgment, and retransmission mechanism
  */
 class WTSerial
 {
   public:
     /**
-     * @brief 构造函数
-     * @param serial SerialInterface实例，用于实际的通信操作
+     * @brief Constructor
+     * @param serial SerialInterface instance for actual communication operations
      */
     explicit WTSerial(SerialInterface& serial);
 
     /**
-     * @brief 初始化通信
-     * @param baudRate 波特率
-     * @return true 初始化成功
-     * @return false 初始化失败
+     * @brief Initialize communication
+     * @param baudRate Baud rate
+     * @return true Initialization succeeded
+     * @return false Initialization failed
      */
     bool begin(long baudRate);
 
     /**
-     * @brief 设置帧格式
-     * @param lenByteLen 长度字段的字节数
-     * @param verify 校验方式
+     * @brief Set frame format
+     * @param lenByteLen Number of bytes in the length field
+     * @param verify Verification method
      */
     void setFrameFormat(WTSerialLenByteLen lenByteLen, WTSerialVerify verify);
 
     // ****************************************
-    // 通信模式1: 只发不收
+    // Communication Mode 1: Send-only
     // ****************************************
 
     /**
-     * @brief 发送数据（只发不收，无确认）
-     * @param data 要发送的数据缓冲区
-     * @param len 数据长度
+     * @brief Send data (send-only, no acknowledgment)
+     * @param data Data buffer to send
+     * @param len Data length
      */
     void send(uint8_t* data, uint16_t len);
 
     // ****************************************
-    // 通信模式2: 阻塞等待确认
+    // Communication Mode 2: Blocking wait for acknowledgment
     // ****************************************
 
     /**
-     * @brief 发送数据并阻塞等待确认
-     * @param data 要发送的数据缓冲区
-     * @param len 数据长度
-     * @param expectedAck 预期的确认包
-     * @param ackLen 确认包长度
-     * @param timeout 超时时间（毫秒），默认1000ms
-     * @return true 发送成功并收到正确的确认
-     * @return false 发送失败或超时或收到错误的确认
+     * @brief Send data and block waiting for acknowledgment
+     * @param data Data buffer to send
+     * @param len Data length
+     * @param expectedAck Expected acknowledgment packet
+     * @param ackLen Acknowledgment packet length
+     * @param timeout Timeout (milliseconds), default 1000ms
+     * @return true Transmission succeeded and correct acknowledgment received
+     * @return false Transmission failed, timed out, or incorrect acknowledgment received
      */
     bool sendWithAck(uint8_t* data,
                      uint16_t len,
@@ -301,17 +301,17 @@ class WTSerial
                      unsigned long timeout = 1000);
 
     // ****************************************
-    // 通信模式2: 阻塞等待确认（回调函数版本）
+    // Communication Mode 2: Blocking wait for acknowledgment (callback version)
     // ****************************************
 
     /**
-     * @brief 发送数据并阻塞等待确认（使用回调函数验证）
-     * @param data 要发送的数据缓冲区
-     * @param len 数据长度
-     * @param ackVerify 确认包校验回调函数
-     * @param timeout 超时时间（毫秒），默认1000ms
-     * @return true 发送成功并收到正确的确认
-     * @return false 发送失败或超时或收到错误的确认
+     * @brief Send data and block waiting for acknowledgment (verified via callback)
+     * @param data Data buffer to send
+     * @param len Data length
+     * @param ackVerify Acknowledgment verification callback function
+     * @param timeout Timeout (milliseconds), default 1000ms
+     * @return true Transmission succeeded and correct acknowledgment received
+     * @return false Transmission failed, timed out, or incorrect acknowledgment received
      */
     bool sendWithAck(uint8_t* data,
                      uint16_t len,
@@ -319,20 +319,20 @@ class WTSerial
                      unsigned long timeout = 1000);
 
     // ****************************************
-    // 通信模式3: 带重发机制的可靠通信
+    // Communication Mode 3: Reliable communication with retransmission mechanism
     // ****************************************
 
     /**
-     * @brief 发送数据并带重发机制
-     * @param data 要发送的数据缓冲区
-     * @param len 数据长度
-     * @param expectedAck 预期的确认包
-     * @param ackLen 确认包长度
-     * @param maxRetries 最大重试次数，默认3次
-     * @param retryInterval 重试间隔（毫秒），默认500ms
-     * @param timeout 每次等待确认的超时时间（毫秒），默认1000ms
-     * @return true 发送成功并收到正确的确认
-     * @return false 达到最大重试次数仍失败
+     * @brief Send data with retransmission mechanism
+     * @param data Data buffer to send
+     * @param len Data length
+     * @param expectedAck Expected acknowledgment packet
+     * @param ackLen Acknowledgment packet length
+     * @param maxRetries Maximum retry count, default 3
+     * @param retryInterval Retry interval (milliseconds), default 500ms
+     * @param timeout Timeout for each acknowledgment wait (milliseconds), default 1000ms
+     * @return true Transmission succeeded and correct acknowledgment received
+     * @return false Still failed after reaching maximum retries
      */
     bool sendWithRetry(uint8_t* data,
                        uint16_t len,
@@ -343,19 +343,19 @@ class WTSerial
                        unsigned long timeout = 1000);
 
     // ****************************************
-    // 通信模式3: 带重发机制的可靠通信（回调函数版本）
+    // Communication Mode 3: Reliable communication with retransmission mechanism (callback version)
     // ****************************************
 
     /**
-     * @brief 发送数据并带重发机制（使用回调函数验证）
-     * @param data 要发送的数据缓冲区
-     * @param len 数据长度
-     * @param ackVerify 确认包校验回调函数
-     * @param maxRetries 最大重试次数，默认3次
-     * @param retryInterval 重试间隔（毫秒），默认500ms
-     * @param timeout 每次等待确认的超时时间（毫秒），默认1000ms
-     * @return true 发送成功并收到正确的确认
-     * @return false 达到最大重试次数仍失败
+     * @brief Send data with retransmission mechanism (verified via callback)
+     * @param data Data buffer to send
+     * @param len Data length
+     * @param ackVerify Acknowledgment verification callback function
+     * @param maxRetries Maximum retry count, default 3
+     * @param retryInterval Retry interval (milliseconds), default 500ms
+     * @param timeout Timeout for each acknowledgment wait (milliseconds), default 1000ms
+     * @return true Transmission succeeded and correct acknowledgment received
+     * @return false Still failed after reaching maximum retries
      */
     bool sendWithRetry(uint8_t* data,
                        uint16_t len,
@@ -365,67 +365,67 @@ class WTSerial
                        unsigned long timeout = 1000);
 
     // ****************************************
-    // 接收功能
+    // Receive function
     // ****************************************
 
     /**
-     * @brief 接收数据
-     * @param buffer 接收缓冲区
-     * @param bufferSize 缓冲区大小
-     * @param actualLen 实际接收到的数据长度（输出参数）
-     * @return true 接收到完整的帧
-     * @return false 未接收到完整的帧或缓冲区溢出
+     * @brief Receive data
+     * @param buffer Receive buffer
+     * @param bufferSize Buffer size
+     * @param actualLen Actual received data length (output parameter)
+     * @return true Complete frame received
+     * @return false Complete frame not received or buffer overflow
      */
     bool receive(uint8_t* buffer, uint16_t bufferSize, uint16_t& actualLen);
 
     // ****************************************
-    // 流式发送功能
+    // Streaming sender function
     // ****************************************
 
     /**
-     * @brief 流式发送器 - 支持分块发送、大数据、Flash 字符串
+     * @brief Streaming sender - supports chunked transmission, large data, and Flash strings
      *
-     * 使用方式：
-     *   auto streamer = serial.stream(dataLen);  // 创建流式发送器
-     *   streamer.write(header, headerLen);       // 发送任意数据块
-     *   streamer.write_P(flashData, dataLen);    // 从 Flash 发送
-     *   streamer.end();                          // 结束并自动发送校验和、结束字节
+     * Usage:
+     *   auto streamer = serial.stream(dataLen);  // Create streaming sender
+     *   streamer.write(header, headerLen);       // Send arbitrary data chunk
+     *   streamer.write_P(flashData, dataLen);    // Send from Flash
+     *   streamer.end();                          // End and automatically send checksum and end byte
      */
     class WTSerialStreamer
     {
       public:
         /**
-         * @brief 析构函数 - 自动调用 end() 完成发送
+         * @brief Destructor - automatically calls end() to complete transmission
          */
         ~WTSerialStreamer() { end(); }
 
         /**
-         * @brief 发送单个字节（RAM）
-         * @param data 要发送的字节
+         * @brief Send a single byte (RAM)
+         * @param data Byte to send
          */
         void write(uint8_t data);
 
         /**
-         * @brief 发送多个字节（RAM）
-         * @param data 数据缓冲区指针
-         * @param len 数据长度
+         * @brief Send multiple bytes (RAM)
+         * @param data Data buffer pointer
+         * @param len Data length
          */
         void write(const uint8_t* data, size_t len);
 
         /**
-         * @brief 发送多个字节（Flash/PROGMEM）
-         * @param data Flash 中的数据指针
-         * @param len 数据长度
+         * @brief Send multiple bytes (Flash/PROGMEM)
+         * @param data Data pointer in Flash
+         * @param len Data length
          */
         void write_P(const char* data, size_t len);
 
         /**
-         * @brief 结束发送 - 自动计算校验和、发送校验和和结束字节
+         * @brief End transmission - automatically calculates checksum, sends checksum and end byte
          */
         void end();
 
         /**
-         * @brief 放弃发送 - 不发送校验和和结束字节
+         * @brief Abort transmission - does not send checksum or end byte
          */
         void abort();
 
@@ -444,82 +444,82 @@ class WTSerial
     };
 
     /**
-     * @brief 创建流式发送器
-     * @param dataLen 数据区长度（不包括起始字节、长度字段、校验和、结束字节）
-     * @return WTSerialStreamer* 流式发送器指针（需手动调用 delete 或使用 unique_ptr）
+     * @brief Create streaming sender
+     * @param dataLen Data field length (excluding start byte, length field, checksum, and end byte)
+     * @return WTSerialStreamer* Streaming sender pointer (must manually call delete or use unique_ptr)
      */
     WTSerialStreamer* stream(uint16_t dataLen);
 
   private:
     /**
-     * @brief 计算校验和
-     * @param data 数据缓冲区
-     * @param len 数据长度
-     * @return uint8_t 校验和
+     * @brief Calculate checksum
+     * @param data Data buffer
+     * @param len Data length
+     * @return uint8_t Checksum
      */
     uint8_t calculateChecksum(uint8_t* data, uint16_t len);
 
     /**
-     * @brief 发送完整的帧（包括起始字节、长度、数据、校验、结束字节）
-     * @param data 数据缓冲区
-     * @param len 数据长度
+     * @brief Send a complete frame (including start byte, length, data, checksum, end byte)
+     * @param data Data buffer
+     * @param len Data length
      */
     void sendFrame(uint8_t* data, uint16_t len);
 
   public:
     /**
-     * @brief 设置接收超时时间
-     * @param timeout 超时时间（毫秒）
+     * @brief Set receive timeout
+     * @param timeout Timeout (milliseconds)
      */
     void setReceiveTimeout(unsigned long timeout);
 
     /**
-     * @brief 暴露原始串口写入能力（供子类绕过基类帧封装使用）
+     * @brief Expose raw serial write capability (for subclasses to bypass base class frame encapsulation)
      *
-     * 主要用于实现非 WTSerial 标准帧格式的协议（如纯文本 AT 指令），
-     * 子类可直接写入原始字节流，不经过 0x7E/长度/校验/0xEF 帧封装。
+     * Mainly used to implement protocols with non-WTSerial standard frame formats (such as plain-text AT commands),
+     * subclasses can directly write raw byte streams without 0x7E/length/checksum/0xEF frame encapsulation.
      */
     void rawWrite(uint8_t data);
     void rawWrite(const uint8_t* data, size_t len);
 
     /**
-     * @brief 暴露原始串口读取能力（供子类绕开发送帧写入后的回读使用）
+     * @brief Expose raw serial read capability (for subclasses to read back without frame parsing)
      */
     int rawRead();
 
     /**
-     * @brief 检查串口是否有可读数据
+     * @brief Check if serial port has readable data
      */
     bool rawAvailable();
 
     /**
-     * @brief 获取当前时间戳（毫秒）
+     * @brief Get current timestamp (milliseconds)
      */
     unsigned long rawMillis();
 
     /**
-     * @brief 获取长度字段字节数配置
-     * @return WTSerialLenByteLen 长度字段字节数
+     * @brief Get length field byte count configuration
+     * @return WTSerialLenByteLen Number of bytes in the length field
      */
     WTSerialLenByteLen getLenByteLen() const { return lenByteLen_; }
 
     /**
-     * @brief 获取校验方式配置
-     * @return WTSerialVerify 校验方式
+     * @brief Get verification method configuration
+     * @return WTSerialVerify Verification method
      */
     WTSerialVerify getVerify() const { return verify_; }
 
   private:
-    SerialInterface& serial_;       // 通信接口实例
-    WTSerialLenByteLen lenByteLen_; // 长度字段字节数
-    WTSerialVerify verify_;         // 校验方式
-    WTSerialState state_;           // 接收状态机状态
-    uint16_t dataLen_;              // 当前接收到的数据长度
-    uint16_t frameLen_;             // 当前帧期望长度（接收状态机使用）
-    uint8_t lenHigh_;               // 2 字节长度字段的高字节暂存
-    uint32_t checksum_;             // 校验值
-    unsigned long lastReceiveTime_; // 上次接收字节的时间
-    unsigned long receiveTimeout_;  // 接收超时时间（毫秒）
+    SerialInterface& serial_;       // Communication interface instance
+    WTSerialLenByteLen lenByteLen_; // Number of bytes in the length field
+    WTSerialVerify verify_;         // Verification method
+    WTSerialState state_;           // Receive state machine state
+    uint16_t dataLen_;              // Current received data length
+    uint16_t frameLen_;             // Expected current frame length (used by receive state machine)
+    uint8_t lenHigh_;               // Temporary storage for high byte of 2-byte length field
+    uint32_t checksum_;             // Checksum value
+    unsigned long lastReceiveTime_; // Timestamp of last received byte
+    unsigned long receiveTimeout_;  // Receive timeout (milliseconds)
 };
 
 #endif
