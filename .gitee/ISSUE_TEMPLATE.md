@@ -1,27 +1,27 @@
-> 感谢您使用唯创知音的产品！为了我们的 FAE 工程师能最快为您定位并解决问题，请按以下格式详细填写：
+> Thank you for using Waytronic products. To help our FAE engineers identify and resolve your issue as quickly as possible, please fill out the following details:
 
-### 1. 产品类型与应用场景
-**做的是什么产品，应用在什么场景**
+### 1. Product Type and Application Scenario
+**What product is being developed and in what application scenario**
 - 
 
-### 2. 功能预期
-**希望模块实现的最终功能是什么**
+### 2. Expected Functionality
+**What final functionality is expected from the module**
 - 
 
-### 3. 硬件环境
-**使用哪一款的芯片/模块，主控是什么型号**
-- 芯片/模块型号：
-- 主控型号：
+### 3. Hardware Environment
+**Which chip/module is used, and what is the MCU model**
+- Chip/Module Model:
+- MCU Model:
 
-### 4. 遇到的问题
-**目前遇到了什么具体问题**
+### 4. Problem Encountered
+**What specific issue is currently encountered**
 - 
 
-### 5. 线索提供
-**提供接线图，报错截图，串口调试助手截图，等其他**
-- （请在此处直接拖拽上传图片，或粘贴文字/代码）
+### 5. Supporting Information
+**Provide wiring diagrams, error screenshots, Serial Port Debug Assistant screenshots, and other information**
+- (Please drag and drop images here, or paste text/code)
 
-### 6. 紧急程度
-- [ ] 紧急（项目卡点，影响进度）
-- [ ] 普通（研发调试中，非阻塞）
-- [ ] 咨询（日常技术交流）
+### 6. Urgency Level
+- [ ] Urgent (project blocker, affects schedule)
+- [ ] Normal (in R&D debugging, non-blocking)
+- [ ] Inquiry (general technical discussion)
