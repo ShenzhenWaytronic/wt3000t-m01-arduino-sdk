@@ -196,14 +196,3 @@ Not listed here? Open an **Issue**. This repository ships an issue template (`.g
 | :--- | :--- | :--- |
 | WeChat | WT18988785945 | ✅ Active |
 
-| Shop | 👉 [Buy samples](https://item.taobao.com/item.htm?ft=t&id=849488329174&spm=a21dvs.23580594.0.0.4fee2c1b2ngy0I) | 🛒 Official store |
-
-<p align="left">
-  <img src="image.png" alt="Waytronic support channels" width="360">
-</p>
-
-**Scan to add our technical WeChat**
-
-<p align="left">
-  <img src="wechat-wt.png.jpg" alt="Waytronic Arduino module support WeChat QR" width="220">
-</p>
