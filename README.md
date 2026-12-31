@@ -81,7 +81,7 @@ Change pins by editing the two macros:
 1. Install [Arduino IDE](https://www.arduino.cc/en/software) (1.8.x or 2.x) and the board package for your MCU.
 2. **Install the driver library** (pick one):
    - **Option A (recommended — use the bundled library)**: copy `libraries/WT3000T` into Arduino's `libraries` directory (e.g. `Documents/Arduino/libraries`); or zip that folder and use **Sketch → Include Library → Add .ZIP Library…**.
-   - **Option B**: download the full library archive from <https://gitee.com/shenzhenweichuangzhiyindianzi/wt-serial> and use "Add .ZIP Library".
+   - **Option B**: download the full library archive from <https://github.com/ShenzhenWaytronic/WT-serial/archive/refs/heads/master.zip> and use "Add .ZIP Library".
    - **Option C**: search for the library in Arduino's Library Manager (if published); otherwise use A or B.
 3. After installation the `WT3000T` examples should appear under **File → Examples**.
 4. Open a sketch under `libraries/WT3000T/examples/` in this package, select board and port, then upload.
